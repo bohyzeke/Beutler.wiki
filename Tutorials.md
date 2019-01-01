@@ -29,4 +29,4 @@ V pravom dolnom rohu hlavnej obrazovky
 ### Dalsie Postupy
 
 * [Spustenie Lua](https://github.com/bohyzeke/Beutler/wiki/)
-* [Spustenie java](thhps://github.com/bohyzeke/Beutler/wiki/)
+* [Spustenie java](https://github.com/bohyzeke/Beutler/wiki/)
