@@ -19,7 +19,7 @@ V pravom dolnom rohu hlavnej obrazovky
 <img src="https://github.com/bohyzeke/bohyzeke.git.media/blob/master/Beutler/Sklamanie.png" width="250" />
 
 * teraz treba vygenerovat kod pomocou nasej utilitky a zadat ho do vsupneho pola
-* po zadani KoduB je portebne stlacit tlacidlo `Code B Prufen`
+* po zadani KoduB je portebne stlacit tlacidlo ``Code B Prufen``
 
 
 
