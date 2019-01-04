@@ -2,4 +2,4 @@
 
 
 Pre spustenie treba instalovat [Lua for windows](http://luadist.org/)
-Po nainstalovani staci iba dvojklik na subor `Beutler.lua`.
+Po nainstalovani staci iba dvojklik na subor `Beutler.lua` .
