@@ -6,7 +6,7 @@
 
 - [Wifi Stops Working](#wifi-stops-working)
 - [Wifi Does Not Connect](#wifi-does-not-connect)
-	- mainly on a freshly flashed device 
+	- mainly on a freshly flashed device
 - [WIFI Issues, Arduino Core and SDK](#wifi-issues-arduino-core-versions-and-expressif-sdk)
 	- WebUI unresponsive
 	- Energy saving
@@ -26,13 +26,29 @@
   - Clear flash completly
   - [PlatformIO + esptool](#platformio--esptool)
 - [Device keeps restarting ( after changing Config over MQTT )](#device-keeps-restarting--after-changing-config-over-mqtt-)
-- [Disconnects and Reconnects](#disconnects-and-reconnects) 
+- [Disconnects and Reconnects](#disconnects-and-reconnects)
 	- MQTT Log, already connected, no service found
 - [Troubleshooting Tools](#troubleshooting-tools)
 	- [Logs](#logs)
 	- [Crashdumps](#crashdumps)
 
 
+### Java Not recognized
+
+Nie je zadefinovana cesta pre Java.exe
+* Klikni pravým tlačidlom na `My Computer`
+* Vyber `Properties`
+* Vyber `Advanced System Settings`
+* Vyber `Advanced` tab
+* Vyber `Environment Variables`
+* Oznac `Patch` v `System Variables`
+* Klikni na tlacidlo `Edit`
+* V hodnotach Variable na zaciatok vloz cestu k bin Jave `C:\Program Files\Java\jre1.8.0_191\bin;`
+* Klikni na OK a potom este raz OK
+* Restartuj CMD aby sa uplatnily zmeny
+* Do CMD napis `java -version`
+
+Po tejto uprave by uz vsetko malo ist bez problemov.
 
 
 
@@ -52,7 +68,7 @@ All you can really do is check the solder joints, move them around (try hooking 
 ## Wifi Does Not Connect
 If your device does not connect to your Wifi, its mostly causing by special chars or white spaces in your SSID or Password of your wifi. Remove them and try again.
 
-(Dont forget to change the CFG_HOLDER => [CFG_HOLDER explained](#cfg_holder-explained) ) 
+(Dont forget to change the CFG_HOLDER => [CFG_HOLDER explained](#cfg_holder-explained) )
 
 With some wifi routers (i.e. Linksys with DD-WRT), you may have conflicts with the 5GHz radio. Don't choose _"Mixed"_ option. Select _"AC/N-Mixed"_ instead. Moreover, you probably should disconnect 5GHz radio during the configuration process.
 
@@ -179,7 +195,7 @@ By default, this firmware tries to preserve the existing config (to support auto
 When you change the settings in the code, that doesn't directly change the
 settings on the running machine when you load it. What happens is that when it  
 boots up, the firmware looks to see if it has a valid config (is it an upgrade  
-to an older tasmota version), and if the CFG_HOLDER value is in the right 
+to an older tasmota version), and if the CFG_HOLDER value is in the right
 place,it assumes that the existing config is valid. If it doesn't find the right
 value, it assumes that this is not an upgrade and takes the compiled-in config  
 data and writes it out to the config area.
@@ -204,7 +220,7 @@ BUT: You should always try to stay on the default CFG_HOLDER, to reach this, you
 - change the CFG_HOLDER back to default ( 0x20161209 )
 - flash again
 
-After this, your new config is saved in the default CFG_HOLDER on your device. 
+After this, your new config is saved in the default CFG_HOLDER on your device.
 
 This is necessery to avoid loosing your config if you update to a new firmware by using the pre-build images or if you forget to change the CFG_HOLDER to your custom one if you build the firmware yourself.
 
@@ -235,7 +251,7 @@ you forgot to upload a minimal version first. This is necessery because there is
 - Upload the new firmware   
 
 
-Read this: 
+Read this:
 - [Functionality vs Firmware size vs OTA](https://github.com/arendst/Sonoff-Tasmota/wiki/Upgrade#functionality-vs-firmware-size-vs-ota)
 - [OtaMagic](https://github.com/arendst/Sonoff-Tasmota/wiki/What%27s-New#otamagic)
 - [#2660](https://github.com/arendst/Sonoff-Tasmota/issues/2660)
@@ -265,20 +281,20 @@ Another problem can be the connection of GPIO0 and GND. Be sure to press the But
 If your device does not have a button, be sure to get a save GND connection. You can also use a ground Pin on your FTDI Flasher, it doesn't matter where you get the GND from.
 
 If you still fail flashing or the progress interrupts, it could be that your PC (mainly MacBooks, Notebooks, Raspberry/Arduino or USB HUBs) have a too low power output (Ampere). Try another PC or try to use a USB Hub with an external Power Supply.
-   
+
 Use the correct FTDI driver. You can find them here:
 [D2XX Direct Drivers](http://www.ftdichip.com/Drivers/D2XX.htm)
 Check the number on your FTDI Flasher to get the correct driver.
 
 
 Hints:
-- If esptool.py stops at "Uploading stub...", use --no-stub 
+- If esptool.py stops at "Uploading stub...", use --no-stub
 
 
 Only Sonoff 4CH V2.0:
 Testing with two different (fairly new) FTDI boards and two new (Purchased 28/06/2017) Sonoff 4CH v2.0 and the Sonoff Dual v2.0 boards I found that I was getting errors uploading sketches i.e. "warning: espcomm_sync failed" basically a lack of communication between the two devices.
 
-I found that the problem in both Sonoff's was that instead of the FTDI Sonoff cross-over TX->RX and RX->TX I had to do 
+I found that the problem in both Sonoff's was that instead of the FTDI Sonoff cross-over TX->RX and RX->TX I had to do
 TX->TX RX->RX this then allowed me to upload the sketch.
 
 
@@ -291,7 +307,7 @@ TX->TX RX->RX this then allowed me to upload the sketch.
 
 
 ## Esptool/Flashing 'Timed out waiting for packet header'
-    %USERPROFILE%.platformio\python27\Scripts>esptool --port COM12 write_flash --flash_mode dout --flash_size 1MB 0x0 
+    %USERPROFILE%.platformio\python27\Scripts>esptool --port COM12 write_flash --flash_mode dout --flash_size 1MB 0x0
     firmware.bin
     esptool.py v2.1
     Connecting....
@@ -337,7 +353,7 @@ After this you can use the same commands as above:
 If the serial debugger shows repeated messages like this -
 ```
 02:32:54 MQTT: tele/MYSONOFF/LWT = Online (retained)
-02:32:54 MQTT: cmnd/MYSONOFF/POWER = 
+02:32:54 MQTT: cmnd/MYSONOFF/POWER =
 02:32:55 MQTT: Attempting connection...
 02:32:56 mDNS: Query done with 0 mqtt services found
 02:32:56 MQTT: Connected
@@ -371,7 +387,7 @@ Read also:
 - [#2140](https://github.com/arendst/Sonoff-Tasmota/issues/2140)
 - [#2658 (comment)](https://github.com/arendst/Sonoff-Tasmota/issues/2658#issuecomment-387112217)
 - [#2716](https://github.com/arendst/Sonoff-Tasmota/issues/2716)
-      
+
 
 
 # Troubleshooting Tools
@@ -391,7 +407,7 @@ $UDPServerRun 514
 
 ### Web Logs
 These show up on the web console (http://device/cs)
-   
+
 ### Serial Logs
 WARNING, on sonoff POW you cannot be connected to the serial port while the device is connected to mains power. You can still collect the logs, but only when powering it via your serial connection
 The sonoff dual uses the serial port to control the relays, so serial logging interferes with the relay control
