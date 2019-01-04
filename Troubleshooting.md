@@ -4,8 +4,8 @@
 # Common issues (in no particular order):
 
 
-- [Wifi Stops Working](#wifi-stops-working)
-- [Wifi Does Not Connect](#wifi-does-not-connect)
+- [Java](#Java)
+- [Java Not Recognized](#Java-Not-Recognized)
 	- mainly on a freshly flashed device
 - [WIFI Issues, Arduino Core and SDK](#wifi-issues-arduino-core-versions-and-expressif-sdk)
 	- WebUI unresponsive
@@ -35,7 +35,7 @@
 
 ## Java
 
-### Java Not recognized
+### Java Not Recognized
 Nie je zadefinovana cesta pre Java.exe
 * Klikni pravým tlačidlom na `My Computer`
 * Vyber `Properties`
