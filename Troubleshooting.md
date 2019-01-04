@@ -33,9 +33,9 @@
 	- [Crashdumps](#crashdumps)
 
 
-### Java
+## Java
 
-## Java Not recognized
+### Java Not recognized
 Nie je zadefinovana cesta pre Java.exe
 * Klikni pravým tlačidlom na `My Computer`
 * Vyber `Properties`
