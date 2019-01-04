@@ -5,7 +5,7 @@
 
 
 - [Java](#Java)
-- [Java Not Recognized](#Java-Not-Recognized)
+	- [Java Not Recognized](#Java-Not-Recognized)
 	- mainly on a freshly flashed device
 - [WIFI Issues, Arduino Core and SDK](#wifi-issues-arduino-core-versions-and-expressif-sdk)
 	- WebUI unresponsive
